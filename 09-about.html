@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<!--
+Program name : 09-about.html
+Description  : About page detailing background, skills, education, and certifications.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-11-11
+
+History
+Date          Description                       Programmer name
+2026-11-11    Initial Implementation            EPPE
+-->
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="About Evan Exanes: Information Technology student at Asia Pacific College, web developer, and technical SEO specialist in Metro Manila.">
+  <title>About &mdash; Evan Exanes</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="custom.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable btn btn-outline-primary m-2" href="#main">Skip to main content</a>
+
+  <!-- Floating pill navbar shell -->
+  <header class="site-header sticky-top py-3">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg nav-pill-card" aria-label="Main navigation">
+        <a class="navbar-brand d-flex align-items-center me-auto me-lg-4" href="01-home.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-grad-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#243B61"/><stop offset="1" stop-color="#4A70A9"/></linearGradient><linearGradient id="logo-grad-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FABD4"/><stop offset="1" stop-color="#DCE6F3"/></linearGradient></defs><path d="M13 8 L5 20 L13 32"/><path d="M19 9h14M19 20h10M19 31h14M19 9v22"/></svg>
+          <div class="brand-text ms-2 d-flex flex-column">
+            <span class="brand-name">Evan Exanes</span>
+            <span class="brand-sub">Web developer &middot; SEO</span>
+          </div>
+        </a>
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavCollapse" aria-controls="primaryNavCollapse" aria-expanded="false" aria-label="Toggle navigation" id="navbarTogglerBtn">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="primaryNavCollapse">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="01-home.html#work">Work</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="09-about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="10-contact.html">Contact</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <button id="themeToggle" class="btn btn-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+              <i class="bi bi-moon" aria-hidden="true"></i>
+            </button>
+            <a class="btn btn-primary" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">Schedule a call<span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Bootstrap components used on this page: Navbar, Collapse, Buttons, Cards, List group, Toast, Grid -->
+    <!-- Bootstrap utilities used on this page: align-items-baseline align-items-center align-items-start bg-transparent border border-top bottom-0 col-12 col-6 col-lg-2 col-lg-3 col-lg-4 col-lg-5 col-lg-6 col-lg-7 col-md-3 col-md-4 col-md-5 col-md-6 col-md-7 col-md-9 col-sm-6 col-xl-4 container d-block d-flex d-lg-none flex-column flex-wrap fs-5 fw-medium fw-semibold g-4 gap-2 gap-3 gx-lg-5 gy-3 gy-5 h-100 h4 h6 justify-content-between justify-content-center lh-base list-unstyled m-2 m-3 mb-0 mb-1 mb-2 mb-3 mb-4 mb-5 mb-lg-0 me-auto mt-1 mt-3 mt-4 mt-5 mt-lg-0 mx-auto opacity-75 order-1 order-2 order-md-1 order-md-2 p-0 p-3 p-4 position-fixed pt-4 py-3 rounded row small start-0 sticky-top text-center text-decoration-underline text-start text-white visually-hidden visually-hidden-focusable w-100 -->
+
+    <!-- About hero section -->
+    <section class="section-y">
+      <div class="container">
+        <div class="row align-items-center gx-lg-5 gy-5">
+          <!-- Portrait photo: sits above text below md with overlay card under it -->
+          <div class="col-md-5 order-1 order-md-2">
+            <div class="portrait-wrapper">
+              <img src="assets/evan-exanes-1200.webp"
+                   srcset="assets/evan-exanes-480.webp 480w, assets/evan-exanes-800.webp 800w, assets/evan-exanes-1200.webp 1200w"
+                   sizes="(max-width: 767.98px) 100vw, 540px"
+                   alt="Evan Exanes portrait"
+                   width="1200" height="1500"
+                   class="portrait-img"
+                   fetchpriority="high" decoding="async">
+              <div class="portrait-overlay-card">
+                <div class="fw-semibold fs-5 mb-1">Evan Exanes</div>
+                <p class="small text-slate mb-3">Web developer and SEO specialist</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a class="btn btn-primary btn-sm" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-calendar-event me-2" aria-hidden="true"></i>Schedule a call
+                  <span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+                  <a href="mailto:exanesevan@gmail.com" class="btn btn-outline-primary btn-sm">Email me</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero narrative and stats -->
+          <div class="col-md-7 order-2 order-md-1">
+            <p class="eyebrow-clay mb-3">ABOUT</p>
+            <h1 class="mb-4">Information technology student, web developer and SEO specialist.</h1>
+            <p class="hero-lede mb-4">I study Bachelor of Science in Information Technology at Asia Pacific College, graduating in 2029, and I spend my evenings building business websites and making them findable. Half the job is the build; the other half is the technical SEO that decides whether anyone reaches it at all. The coursework and the production work feed each other: database normalisation from coursework shows up in how I structure content, and production deadlines show up in how I plan a school project.</p>
+            <div class="d-flex flex-wrap gap-3 mb-5">
+              <a href="assets/Evan_Exanes_CV.pdf" download class="btn btn-primary">Download CV (PDF)</a>
+              <a href="01-home.html#work" class="btn btn-outline-primary">See the work</a>
+            </div>
+
+            <!-- 3-cell metric summary card -->
+            <div class="about-stats-card p-4">
+              <div class="row g-4 text-start">
+                <div class="col-md-4 about-stat-cell">
+                  <div class="stat-number mb-1">33</div>
+                  <div class="fw-semibold mb-1">completed certificates</div>
+                  <a href="#certificatesSection" class="small case-study-link">PDF for every certificate</a>
+                </div>
+                <div class="col-md-4 about-stat-cell">
+                  <div class="stat-number mb-1">7</div>
+                  <div class="fw-semibold mb-1">case studies on this site</div>
+                  <a href="01-home.html#work" class="small case-study-link">Read them</a>
+                </div>
+                <div class="col-md-4 about-stat-cell">
+                  <div class="stat-number mb-1">10</div>
+                  <div class="fw-semibold mb-1">public repositories on GitHub</div>
+                  <a href="#" class="small case-study-link" aria-label="Open GitHub profile">Open GitHub &nearr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills inventory: What I actually use -->
+    <section class="section-y section-divider">
+      <div class="container">
+        <h2 class="mb-3">What I actually use</h2>
+        <p class="text-slate mb-5">Grouped by how confident I am, not by how impressive it looks. The last group is honest about where I am still learning.</p>
+
+        <!-- Build daily -->
+        <div class="project-row">
+          <div class="row gy-3">
+            <div class="col-md-3">
+              <span class="fw-semibold text-slate">Build daily</span>
+            </div>
+            <div class="col-md-9">
+              <div class="skill-headline">
+                <span>WordPress</span> <span class="skill-separator">/</span>
+                <span>Elementor</span> <span class="skill-separator">/</span>
+                <span>ACF</span> <span class="skill-separator">/</span>
+                <span>JetEngine</span> <span class="skill-separator">/</span>
+                <span>HTML / CSS</span> <span class="skill-separator">/</span>
+                <span>Wix</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & structured data -->
+        <div class="project-row">
+          <div class="row gy-3">
+            <div class="col-md-3">
+              <span class="fw-semibold text-slate">Search &amp; structured data</span>
+            </div>
+            <div class="col-md-9">
+              <div class="fw-semibold fs-5 lh-base mb-2">
+                <span>On-page SEO</span> <span class="skill-separator">/</span>
+                <span>Technical SEO</span> <span class="skill-separator">/</span>
+                <span>Schema markup (JSON-LD)</span> <span class="skill-separator">/</span>
+                <span>FAQPage &amp; LocalBusiness schema</span> <span class="skill-separator">/</span>
+                <span>Slug audits</span> <span class="skill-separator">/</span>
+                <span>301 redirects</span> <span class="skill-separator">/</span>
+                <span>Redirect-chain repair</span> <span class="skill-separator">/</span>
+                <span>AEO / GEO / AIO</span> <span class="skill-separator">/</span>
+                <span>Google Search Console</span> <span class="skill-separator">/</span>
+                <span>Google Analytics 4</span> <span class="skill-separator">/</span>
+                <span>Rich Results Test</span> <span class="skill-separator">/</span>
+                <span>Ubersuggest</span>
+              </div>
+              <p class="small text-slate mb-0">Slugs audited before a rename, redirect chains collapsed back to one hop.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comfortable with -->
+        <div class="project-row">
+          <div class="row gy-3">
+            <div class="col-md-3">
+              <span class="fw-semibold text-slate">Comfortable with</span>
+            </div>
+            <div class="col-md-9">
+              <div class="fw-semibold fs-5">
+                <span>Responsive layout</span> <span class="skill-separator">/</span>
+                <span>WCAG AA basics</span> <span class="skill-separator">/</span>
+                <span>Figma</span> <span class="skill-separator">/</span>
+                <span>Git</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Still learning -->
+        <div class="project-row">
+          <div class="row gy-3">
+            <div class="col-md-3">
+              <span class="fw-semibold text-slate">Still learning</span>
+            </div>
+            <div class="col-md-9">
+              <div class="fw-semibold fs-5 mb-1">
+                <span>Python</span> <span class="skill-separator">/</span>
+                <span>Java</span> <span class="skill-separator">/</span>
+                <span>SQL</span>
+              </div>
+              <p class="small text-slate mb-0">Beginner level.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Narrative section: How that shows up -->
+    <section class="section-y section-divider">
+      <div class="container">
+        <h2 class="mb-4">How that shows up</h2>
+        <div class="case-reading-col">
+          <p class="text-slate mb-4">Most of my work is the unglamorous half of a website: making a template that someone else can fill in, making a layout hold at 360 pixels, and making sure the text is still readable when a client pastes in twice as much as expected.</p>
+          <p class="text-slate mb-4">The other unglamorous half is search. Writing JSON-LD so a page declares what it is instead of hoping a crawler infers it, auditing slugs before a rename quietly breaks every inbound link, and collapsing redirect chains back to one hop. None of it is visible in a screenshot. All of it decides whether the page is found, and, increasingly, whether an AI assistant can quote it accurately or has to guess.</p>
+          <p class="text-slate mb-0">The coursework side gives me the vocabulary for it. Learning information architecture formally changed how I argue for a structure. I can now test a menu with real people and show why a label got removed, instead of saying it felt cleaner.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education timeline -->
+    <section class="section-y section-divider">
+      <div class="container">
+        <h2 class="mb-4">Education</h2>
+        <ul class="list-unstyled edu-list mb-0">
+          <li class="edu-row">
+            <span class="edu-when">2025 to 2029</span>
+            <span class="edu-logo"><img src="assets/logo-apc.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></span>
+            <div>
+              <p class="edu-school mb-0"><a href="https://apc.edu.ph/" target="_blank" rel="noopener" aria-label="Asia Pacific College, official website (opens in a new tab)">Asia Pacific College</a></p>
+              <p class="text-slate mb-0 mt-1">Bachelor of Science in Information Technology</p>
+            </div>
+          </li>
+          <li class="edu-row">
+            <span class="edu-when">2023 to 2025</span>
+            <span class="edu-logo"><img src="assets/logo-mda.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></span>
+            <div>
+              <p class="edu-school mb-0"><a href="https://www.facebook.com/Monlimar" target="_blank" rel="noopener" aria-label="Monlimar Development Academy Inc., Facebook page (opens in a new tab)">Monlimar Development Academy Inc.</a></p>
+              <p class="text-slate mb-0 mt-1">Senior High School, Information and Communications Technology Track</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Verified credentials and certificates -->
+    <section class="section-y section-divider" id="certificatesSection">
+      <div class="container">
+        <div class="row align-items-start justify-content-between g-4 mb-4">
+          <div class="col-lg-7">
+            <h2 class="mb-3">33 certificates, each with its proof</h2>
+            <p class="text-slate mb-0">Short courses I finished alongside my degree, most of them on LinkedIn Learning and DataCamp. Every certificate opens as a PDF. Where the issuer keeps a public record, a Verify link opens it on their site.</p>
+          </div>
+          <div class="col-lg-5 col-xl-4">
+            <div class="cert-legend-card">
+              <div class="d-flex align-items-start gap-3 mb-2">
+                <span class="eyebrow-clay">PDF</span>
+                <span class="small text-slate">The certificate file, hosted on this site. All 33.</span>
+              </div>
+              <div class="d-flex align-items-start gap-3">
+                <span class="fw-semibold small text-denim">Verify &nearr;</span>
+                <span class="small text-slate">The issuer's own record, on Credly or LinkedIn. 13 of the 33.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category metric tiles -->
+        <div class="row g-4 mb-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-tile h-100">
+              <div class="stat-number mb-2">15</div>
+              <h3 class="h6 fw-semibold text-decoration-underline mb-2">Programming &amp; data structures</h3>
+              <p class="small text-slate mb-0">Java, Python, recursion, linked lists, stacks and trees</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-tile h-100">
+              <div class="stat-number mb-2">12</div>
+              <h3 class="h6 fw-semibold text-decoration-underline mb-2">Business, project management &amp; Microsoft 365</h3>
+              <p class="small text-slate mb-0">Project management, career skills and the Microsoft 365 apps</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-tile h-100">
+              <div class="stat-number mb-2">3</div>
+              <h3 class="h6 fw-semibold text-decoration-underline mb-2">Networking &amp; Linux</h3>
+              <p class="small text-slate mb-0">Cisco Packet Tracer and the Linux command line</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-tile h-100">
+              <div class="stat-number mb-2">3</div>
+              <h3 class="h6 fw-semibold text-decoration-underline mb-2">AI &amp; workspace tools</h3>
+              <p class="small text-slate mb-0">Prompt engineering, ChatGPT agents and Notion</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-width collapse toggle button -->
+        <button type="button" class="btn btn-outline-primary w-100 py-3" id="toggleCertificatesBtn" data-bs-toggle="collapse" data-bs-target="#certificatesCollapse" aria-expanded="false" aria-controls="certificatesCollapse">
+          <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Show all 33 certificates
+        </button>
+
+        <!-- Collapsible list of all 33 certificates across 4 list groups -->
+        <div class="collapse mt-4" id="certificatesCollapse">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="card cert-group-card h-100">
+                <div class="card-header bg-transparent py-3 d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                  <h3 class="h6 mb-0 fw-semibold">Programming &amp; data structures</h3><span class="small text-slate">15 certificates</span>
+                </div>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Java Foundations</span><span class="small text-slate">Oracle Academy</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/oracle-java-foundations.pdf" target="_blank" rel="noopener" aria-label="Java Foundations certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Introduction to Java</span><span class="small text-slate">DataCamp</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/datacamp-introduction-to-java.pdf" target="_blank" rel="noopener" aria-label="Introduction to Java certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Intermediate Java</span><span class="small text-slate">DataCamp</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/datacamp-intermediate-java.pdf" target="_blank" rel="noopener" aria-label="Intermediate Java certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Introduction to Object-Oriented Programming in Java</span><span class="small text-slate">DataCamp</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/datacamp-oop-in-java.pdf" target="_blank" rel="noopener" aria-label="Introduction to Object-Oriented Programming in Java certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Learning Java 11</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-learning-java-11.pdf" target="_blank" rel="noopener" aria-label="Learning Java 11 certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/5e227eea0f0b5d51c6be31c85f93ede5e0e9e613166cddbca9b652727cee5e72" target="_blank" rel="noopener noreferrer" aria-label="Verify Learning Java 11 on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Introduction to Python</span><span class="small text-slate">DataCamp</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/datacamp-introduction-to-python.pdf" target="_blank" rel="noopener" aria-label="Introduction to Python certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Intermediate Python</span><span class="small text-slate">DataCamp</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/datacamp-intermediate-python.pdf" target="_blank" rel="noopener" aria-label="Intermediate Python certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Python for Non-Programmers</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-python-for-non-programmers.pdf" target="_blank" rel="noopener" aria-label="Python for Non-Programmers certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/feb793d12759a1afca8086e19fe1069960782a7a439c50d6dd40aabc8b69b02c" target="_blank" rel="noopener noreferrer" aria-label="Verify Python for Non-Programmers on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Learning Python</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-learning-python.pdf" target="_blank" rel="noopener" aria-label="Learning Python certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/ae433077758f1baa7e156836f4fc7a4d118c8458b0f07b454a052c8894a0c3da" target="_blank" rel="noopener noreferrer" aria-label="Verify Learning Python on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Python: Recursion</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-python-recursion.pdf" target="_blank" rel="noopener" aria-label="Python: Recursion certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/c348df6c920cf55e7f144c3b630d49f7d7a706f427ddc0bc5f95dc8d98a93ff4" target="_blank" rel="noopener noreferrer" aria-label="Verify Python: Recursion on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Python Data Structures: Linked Lists</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-python-linked-lists.pdf" target="_blank" rel="noopener" aria-label="Python Data Structures: Linked Lists certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/f843a45ca3bf9e12fe1662be8169087d56285497dfaf67b48d5c46a107e584fd" target="_blank" rel="noopener noreferrer" aria-label="Verify Python Data Structures: Linked Lists on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Python Data Structures: Stacks, Deques, and Queues</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-python-stacks-deques-queues.pdf" target="_blank" rel="noopener" aria-label="Python Data Structures: Stacks, Deques, and Queues certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/aa478b8592f4f62399150c522a1813aeb30bbbe668d911d863fcc60b59531376" target="_blank" rel="noopener noreferrer" aria-label="Verify Python Data Structures: Stacks, Deques, and Queues on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Python Data Structures: Trees</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-python-trees.pdf" target="_blank" rel="noopener" aria-label="Python Data Structures: Trees certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/6a6ff6dcc10b8d3bce9f21509a5ac1b4ba8550913bf71d9069ee4c2b3d0a6e24" target="_blank" rel="noopener noreferrer" aria-label="Verify Python Data Structures: Trees on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Introduction to Computer Science (Python)</span><span class="small text-slate">CodeCombat</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/codecombat-introduction-to-computer-science.pdf" target="_blank" rel="noopener" aria-label="Introduction to Computer Science (Python) certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Get Ready for Your Coding Interview</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-coding-interview.pdf" target="_blank" rel="noopener" aria-label="Get Ready for Your Coding Interview certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/bde98190f9bc829b3e002f420eb8a1f0901a27b014258cfab507d4e3d77b6e85" target="_blank" rel="noopener noreferrer" aria-label="Verify Get Ready for Your Coding Interview on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card cert-group-card h-100">
+                <div class="card-header bg-transparent py-3 d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                  <h3 class="h6 mb-0 fw-semibold">Business, project management &amp; Microsoft 365</h3><span class="small text-slate">12 certificates</span>
+                </div>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Project Management Fundamentals</span><span class="small text-slate">IBM SkillsBuild · Credly</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/ibm-project-management-fundamentals.pdf" target="_blank" rel="noopener" aria-label="Project Management Fundamentals certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.credly.com/go/Py6nTpje" target="_blank" rel="noopener noreferrer" aria-label="Verify Project Management Fundamentals on Credly (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Career Management Essentials</span><span class="small text-slate">IBM SkillsBuild · Credly</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/ibm-career-management-essentials.pdf" target="_blank" rel="noopener" aria-label="Career Management Essentials certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.credly.com/badges/1df012a1-92ec-438c-b377-a71666d5154f" target="_blank" rel="noopener noreferrer" aria-label="Verify Career Management Essentials on Credly (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Excel Essential Training (Microsoft 365)</span><span class="small text-slate">LinkedIn Learning · NASBA CPE credit</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-excel-essential-training.pdf" target="_blank" rel="noopener" aria-label="Excel Essential Training (Microsoft 365) certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/970d48c12590f7038524f17ba11b0b4f202b026212ab518ae66fc94e4de1fef3" target="_blank" rel="noopener noreferrer" aria-label="Verify Excel Essential Training (Microsoft 365) on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Microsoft Teams Essential Training</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-teams-essential-training.pdf" target="_blank" rel="noopener" aria-label="Microsoft Teams Essential Training certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Outlook Essential Training (Microsoft 365)</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-outlook-essential-training.pdf" target="_blank" rel="noopener" aria-label="Outlook Essential Training (Microsoft 365) certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Word Essential Training (Microsoft 365)</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-word-essential-training.pdf" target="_blank" rel="noopener" aria-label="Word Essential Training (Microsoft 365) certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">PowerPoint Essential Training (Microsoft 365)</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-powerpoint-essential-training.pdf" target="_blank" rel="noopener" aria-label="PowerPoint Essential Training (Microsoft 365) certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">OneDrive for Business Essential Training</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-onedrive-essential-training.pdf" target="_blank" rel="noopener" aria-label="OneDrive for Business Essential Training certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">OneNote for Windows 10 Essential Training</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-onenote-essential-training.pdf" target="_blank" rel="noopener" aria-label="OneNote for Windows 10 Essential Training certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Learning SharePoint Online</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-sharepoint-online.pdf" target="_blank" rel="noopener" aria-label="Learning SharePoint Online certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Team Collaboration in Microsoft 365</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-team-collaboration-m365.pdf" target="_blank" rel="noopener" aria-label="Team Collaboration in Microsoft 365 certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Working Smarter with Microsoft 365 (learning path)</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-working-smarter-m365.pdf" target="_blank" rel="noopener" aria-label="Working Smarter with Microsoft 365 (learning path) certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/b229408dddc86561ad20c3d65e0150f4ab546a605e5cd14cfa199cd2661740fd" target="_blank" rel="noopener noreferrer" aria-label="Verify Working Smarter with Microsoft 365 on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card cert-group-card h-100">
+                <div class="card-header bg-transparent py-3 d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                  <h3 class="h6 mb-0 fw-semibold">Networking &amp; Linux</h3><span class="small text-slate">3 certificates</span>
+                </div>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Getting Started with Cisco Packet Tracer</span><span class="small text-slate">Cisco Networking Academy</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/cisco-getting-started-packet-tracer.pdf" target="_blank" rel="noopener" aria-label="Getting Started with Cisco Packet Tracer certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Exploring Networking with Cisco Packet Tracer</span><span class="small text-slate">Cisco Networking Academy</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/cisco-exploring-networking-packet-tracer.pdf" target="_blank" rel="noopener" aria-label="Exploring Networking with Cisco Packet Tracer certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Introduction to Linux (LFS101)</span><span class="small text-slate">Linux Foundation</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linux-foundation-introduction-to-linux.pdf" target="_blank" rel="noopener" aria-label="Introduction to Linux (LFS101) certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card cert-group-card h-100">
+                <div class="card-header bg-transparent py-3 d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                  <h3 class="h6 mb-0 fw-semibold">AI &amp; workspace tools</h3><span class="small text-slate">3 certificates</span>
+                </div>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Understanding Prompt Engineering</span><span class="small text-slate">DataCamp</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/datacamp-understanding-prompt-engineering.pdf" target="_blank" rel="noopener" aria-label="Understanding Prompt Engineering certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Prompt Engineering and AI Agents with ChatGPT</span><span class="small text-slate">LinkedIn Learning</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/linkedin-prompt-engineering-ai-agents-chatgpt.pdf" target="_blank" rel="noopener" aria-label="Prompt Engineering and AI Agents with ChatGPT certificate (PDF, opens in a new tab)">PDF</a>
+                      <a class="c-link" href="https://www.linkedin.com/learning/certificates/d8b713615d2545d2776ef70861ba16e569b1432a37897a4f3cbc76b6d18c2df7" target="_blank" rel="noopener noreferrer" aria-label="Verify Prompt Engineering and AI Agents with ChatGPT on LinkedIn Learning (opens in a new tab)">Verify <span aria-hidden="true">&nearr;</span></a>
+                    </span>
+                  </li>
+                  <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="c-name"><span class="d-block fw-medium">Notion Academy: Essentials</span><span class="small text-slate">Notion Academy</span></span>
+                    <span class="d-flex gap-2">
+                      <a class="c-link" href="assets/certificates/notion-academy-essentials.pdf" target="_blank" rel="noopener" aria-label="Notion Academy: Essentials certificate (PDF, opens in a new tab)">PDF</a>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coursework assessments -->
+        <div class="mt-5 pt-4 border-top">
+          <h3 class="h4 mb-2">Coursework assessments</h3>
+          <p class="text-slate mb-4">Final tests passed on OpenEDG as part of coursework. No certificate was issued, so these are not counted above.</p>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="p-3 border rounded d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">English for IT, Part 1</span>
+                <span class="small text-slate">OpenEDG &middot; Aug 2025 &middot; passed, 90%</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 border rounded d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">English for IT, Part 2</span>
+                <span class="small text-slate">OpenEDG &middot; Oct 2025 &middot; passed, 100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global CTA band shell -->
+    <section class="section-y">
+      <div class="container">
+        <div class="cta-band text-center">
+          <div class="mx-auto cert-collapse-wrap">
+            <h2 class="cta-title text-white mb-3">Want to work together?</h2>
+            <p class="text-white mb-4">Book a 30-minute call. Tell me what the site needs, and I'll tell you honestly whether I'm the right person for it.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mb-3">
+              <a class="btn btn-light" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-calendar-event me-2" aria-hidden="true"></i>Schedule a call
+              <span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+              <a href="mailto:exanesevan@gmail.com" class="btn btn-outline-light">Email me</a>
+            </div>
+            <p class="small text-white mb-0">Free, 30 minutes on Cal.com. Replies to email within one working day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global site footer shell -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center mb-3">
+            <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M13 8 L5 20 L13 32"/><path d="M19 9h14M19 20h10M19 31h14M19 9v22"/></svg>
+            <span class="ms-2 fw-semibold text-white fs-5">Evan Exanes</span>
+          </div>
+          <p class="small mb-4 text-white opacity-75">Web developer and SEO specialist in Metro Manila. I build business websites that stay fast and get found.</p>
+          <div class="d-flex gap-2">
+            <a href="https://www.linkedin.com/in/evan-prens-exanes-409434378/" class="footer-social-btn" aria-label="LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/evanexanes" class="footer-social-btn" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com/eekswiii" class="footer-social-btn" aria-label="Facebook (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h3>Pages</h3>
+          <ul class="list-unstyled mb-0">
+            <li><a href="01-home.html#work" class="footer-link">Work</a></li>
+            <li><a href="09-about.html" class="footer-link">About</a></li>
+            <li><a href="10-contact.html" class="footer-link">Contact</a></li>
+            <li><a href="assets/Evan_Exanes_CV.pdf" download class="footer-link">Download CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Work</h3>
+          <ul class="list-unstyled mb-0">
+            <li><a href="02-case-study-corporate.html" class="footer-link">Company site in Elementor</a></li>
+            <li><a href="03-case-study-blog.html" class="footer-link">Travel blog</a></li>
+            <li><a href="04-case-study-ecommerce.html" class="footer-link">WooCommerce store</a></li>
+            <li><a href="05-case-study-personal.html" class="footer-link">One-page personal site</a></li>
+            <li><a href="06-case-study-motopulse.html" class="footer-link">MotoPulse (Python)</a></li>
+            <li><a href="07-case-study-nctn.html" class="footer-link">NCTN Bank (Java)</a></li>
+            <li><a href="08-case-study-seo.html" class="footer-link">SEO on this site</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <h3>Contact</h3>
+          <ul class="list-unstyled mb-0">
+            <li>
+              <a href="mailto:exanesevan@gmail.com" class="footer-link">
+                <i class="bi bi-envelope me-2" aria-hidden="true"></i>exanesevan@gmail.com
+              </a>
+            </li>
+            <li class="footer-link">
+              <i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Taguig City, Metro Manila
+            </li>
+            <li class="footer-link">
+              <i class="bi bi-clock me-2" aria-hidden="true"></i>Replies within one working day
+            </li>
+            <li>
+              <a class="footer-link" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-calendar-event me-2" aria-hidden="true"></i>Schedule a call
+              <span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-rule pt-4 d-flex flex-wrap justify-content-between align-items-center gap-2 small opacity-75">
+        <div>&copy; 2026 Evan Prens P. Exanes</div>
+        <div>
+          <button type="button" class="btn btn-link p-0 text-white text-decoration-underline footer-link small" id="cookieSettingsBtn">Cookie settings</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie consent toast dialog -->
+  <div class="toast cookie-toast position-fixed bottom-0 start-0 m-3" id="cookieToast" role="dialog" aria-live="polite" aria-labelledby="cookieToastTitle">
+    <div class="toast-body p-3">
+      <h2 class="h6 mb-2 fw-semibold" id="cookieToastTitle">Cookies and embedded content</h2>
+      <p class="small text-slate mb-3">This site keeps two small notes on your device: your light or dark theme, if you switch it, and this choice. If you allow embeds, the Google Map on Contact and the Cal.com booking pop-up load too, and Google and Cal.com may set their own cookies. If you decline, the map stays off and Schedule a call opens Cal.com in a new tab.</p>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-sm btn-outline-primary" id="cookieAllowBtn">Allow embeds</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" id="cookieDeclineBtn">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

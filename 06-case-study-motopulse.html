@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<!--
+Program name : 06-case-study-motopulse.html
+Description  : Case study of MotoPulse, a Python motorcycle maintenance tracker.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-11-11
+
+History
+Date          Description                       Programmer name
+2026-11-11    Initial Implementation            EPPE
+-->
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Case study of MotoPulse, a Python terminal app for motorcycle service records that ranks maintenance urgency with heaps and priority queues.">
+  <title>MotoPulse — Evan Exanes</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="custom.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable btn btn-outline-primary m-2" href="#main">Skip to main content</a>
+
+  <!-- Floating pill navbar shell -->
+  <header class="site-header sticky-top py-3">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg nav-pill-card" aria-label="Main navigation">
+        <a class="navbar-brand d-flex align-items-center me-auto me-lg-4" href="01-home.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-grad-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#243B61"/><stop offset="1" stop-color="#4A70A9"/></linearGradient><linearGradient id="logo-grad-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FABD4"/><stop offset="1" stop-color="#DCE6F3"/></linearGradient></defs><path d="M13 8 L5 20 L13 32"/><path d="M19 9h14M19 20h10M19 31h14M19 9v22"/></svg>
+          <div class="brand-text ms-2 d-flex flex-column">
+            <span class="brand-name">Evan Exanes</span>
+            <span class="brand-sub">Web developer &middot; SEO</span>
+          </div>
+        </a>
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavCollapse" aria-controls="primaryNavCollapse" aria-expanded="false" aria-label="Toggle navigation" id="navbarTogglerBtn">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="primaryNavCollapse">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="01-home.html#work">Work</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="09-about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="10-contact.html">Contact</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <button id="themeToggle" class="btn btn-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+              <i class="bi bi-moon" aria-hidden="true"></i>
+            </button>
+            <a class="btn btn-primary" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">Schedule a call<span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Bootstrap components used on this page: Navbar, Collapse, Buttons, Cards, Breadcrumb, Toast, Grid -->
+    <!-- Bootstrap utilities used on this page: align-items-center bottom-0 col-12 col-6 col-lg-2 col-lg-3 col-lg-4 col-lg-7 col-md-6 container d-flex d-lg-none flex-column flex-grow-1 flex-md-row flex-wrap fs-5 fw-semibold g-3 g-4 g-lg-0 gap-2 gap-3 h5 h6 justify-content-between justify-content-center list-unstyled m-2 m-3 mb-0 mb-1 mb-2 mb-3 mb-4 mb-5 mb-lg-0 me-auto mt-2 mt-3 mt-5 mt-lg-0 mx-auto my-3 my-md-0 opacity-75 p-0 p-2 p-3 p-md-3 p-md-4 position-fixed pt-4 px-md-3 py-3 row small start-0 sticky-top text-center text-decoration-underline text-white visually-hidden visually-hidden-focusable w-100 -->
+
+    <!-- Case study header section -->
+    <section class="section-y">
+      <div class="container">
+        <!-- Breadcrumb navigation -->
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item"><a href="01-home.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="01-home.html#work">Work</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Case study: MotoPulse</li>
+          </ol>
+        </nav>
+
+        <h1 class="case-title mb-4">A maintenance reminder that tells you which job to do first</h1>
+        <p class="hero-lede mb-4">MotoPulse is a terminal app for motorcycle owners. It keeps the service records and puts the most overdue job at the top of the list. I built it in a two-person team for my data structures course. It runs on a computer, not in a browser, so the code is on GitHub.</p>
+
+        <div class="d-flex flex-wrap gap-3 mb-5">
+          <a class="btn btn-primary" aria-label="View on GitHub" href="https://github.com/evanexanes/motopulse" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github me-2" aria-hidden="true"></i>View on GitHub
+          <span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+
+        <!-- Facts strip card -->
+        <div class="card facts-strip p-3 p-md-4 mb-5">
+          <div class="row g-3 g-lg-0 align-items-center">
+            <div class="col-lg-4 d-flex align-items-center gap-3 stat-cell-divider p-2 p-md-3">
+              <div class="icon-tile"><i class="bi bi-person" aria-hidden="true"></i></div>
+              <div>
+                <div class="small text-slate">Role</div>
+                <div class="fw-semibold">Co-developer in a two-person team</div>
+              </div>
+            </div>
+            <div class="col-lg-4 d-flex align-items-center gap-3 stat-cell-divider p-2 p-md-3">
+              <div class="icon-tile"><i class="bi bi-grid" aria-hidden="true"></i></div>
+              <div>
+                <div class="small text-slate">Timeline</div>
+                <div class="fw-semibold">Started April 2026</div>
+              </div>
+            </div>
+            <div class="col-lg-4 d-flex align-items-center gap-3 p-2 p-md-3">
+              <div class="icon-tile"><i class="bi bi-stack" aria-hidden="true"></i></div>
+              <div>
+                <div class="small text-slate">Stack</div>
+                <div class="fw-semibold">Python &middot; heapq &middot; JSON</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagram card -->
+        <div class="card diagram-card mb-2">
+          <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+            <div class="flex-grow-1 w-100 diagram-side diagram-side-380">
+              <div class="small fw-semibold text-slate mb-3">Three of nine standard jobs</div>
+              <div class="d-flex flex-column gap-2">
+                <div class="diagram-box">Engine oil change</div>
+                <div class="diagram-box">Chain cleaning</div>
+                <div class="diagram-box">Brake fluid flush</div>
+              </div>
+            </div>
+            <div class="diagram-arrow-connector d-flex flex-column align-items-center justify-content-center my-3 my-md-0 px-md-3">
+              <span class="diagram-arrow-label mb-1">ranked by</span>
+              <div class="d-flex flex-column flex-md-row align-items-center">
+                <div class="diagram-arrow-line"></div>
+                <i class="bi bi-chevron-right diagram-arrow-head" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="flex-grow-1 w-100 diagram-side" >
+              <div class="diagram-highlight">
+                <h2 class="h5 mb-1 fw-semibold">Urgency score</h2>
+                <p class="small text-slate mb-3">Kilometres overdue + 10 &times; days overdue</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="diagram-chip">Priority queue</span>
+                  <span class="diagram-chip">Dictionary lookup</span>
+                  <span class="diagram-chip">Undo stack</span>
+                  <span class="diagram-chip">JSON file</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="small text-slate mt-2 mb-5">Each open job gets an urgency score. A heap hands the highest score back first, so the list never has to be sorted by hand.</p>
+
+        <!-- Long-form reading column -->
+        <div class="case-reading-col">
+          <h2>The problem</h2>
+          <p>Plenty of riders keep their service dates in their head or in a notebook. Oil changes and brake checks slip, and the first sign can be a breakdown. We compared the usual fixes: a spreadsheet or paper logbook costs nothing but never warns you, and the car-history service we found did not cover motorcycles.</p>
+          <p>For our data structures course, the idea paper had to justify every data structure by what it does in the app. A maintenance tracker suited that, because the hard part is not storing the records. It is deciding which job to show first.</p>
+
+          <h2>What we built</h2>
+          <ul>
+            <li><strong>A ranked alert list.</strong> Every open job gets an urgency score: the kilometres past due, plus ten points for each day past its due date. A priority queue (Python's heapq) hands the highest score back first, so the most overdue job is always at the top.</li>
+            <li><strong>A garage per user.</strong> Accounts with a login and a password reset, and as many motorcycles as you like, each found by plate number through a dictionary.</li>
+            <li><strong>Standard jobs that remember you.</strong> Nine ready-made jobs such as engine oil, chain, spark plugs and brake fluid, or your own. Change an interval once and the app uses it next time.</li>
+            <li><strong>Costs and history.</strong> Log a finished job with its date and price, and the total spent on that motorcycle updates.</li>
+            <li><strong>Undo.</strong> A stack of recent actions lets you reverse a new motorcycle, a mileage update, a scheduled job, a finished job or an edit.</li>
+            <li><strong>One file for everything.</strong> The whole state saves to a JSON file, and dates can be typed in eleven different formats.</li>
+          </ul>
+
+          <h2>How it turned out</h2>
+          <p>It is a class project, so there are no users or numbers to report. What I can show is that it runs, the code is public, and each part of the design answers a question from the course: a dictionary for lookup, a heap for priority, a list for history and a stack for undo.</p>
+          <p>The finished program also drifted from our idea paper in useful ways. The paper added days overdue to the score as they were; the code counts each day ten times over, so time weighs more than distance. The nine standard jobs and the remembered intervals were not in the plan at all.</p>
+
+          <h2>What I would do differently</h2>
+          <p>Passwords are stored as plain SHA-256 hashes with no salt, which is not safe for real users; a slow, salted hash is the fix. The alert list rebuilds its heap every time you open it, which is fine for a few jobs and wasteful for many. And dates are typed as text when a date picker would stop most input errors. If I rebuilt it as a web app, those three would come first.</p>
+        </div>
+
+        <!-- Navigation buttons pair -->
+        <div class="section-divider mt-5 mb-4"></div>
+        <div class="d-flex justify-content-between align-items-center mb-5">
+          <a href="01-home.html#work" class="btn btn-outline-primary">
+            &larr; All work
+          </a>
+          <a href="07-case-study-nctn.html" class="btn btn-outline-primary">
+            Next: NCTN Bank &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action band section -->
+    <section class="section-y">
+      <div class="container">
+        <div class="cta-band text-center">
+          <div class="row justify-content-center">
+            <div class="col-lg-7">
+              <h2 class="cta-title text-white mb-3">Want to talk about what I can build now?</h2>
+              <p class="cta-body mb-4 text-white">Book a 30-minute call. Tell me what the site needs, and I'll tell you honestly whether I'm the right person for it.</p>
+              <div class="d-flex flex-wrap justify-content-center gap-3 mb-3">
+                <a class="btn btn-light" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">
+                  <i class="bi bi-calendar-event me-2" aria-hidden="true"></i>Schedule a call
+                <span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+                <a href="mailto:exanesevan@gmail.com" class="btn btn-outline-light">Email me</a>
+              </div>
+              <p class="small text-white mb-0">Free, 30 minutes on Cal.com. Replies to email within one working day.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global site footer shell -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center mb-3">
+            <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M13 8 L5 20 L13 32"/><path d="M19 9h14M19 20h10M19 31h14M19 9v22"/></svg>
+            <span class="ms-2 fw-semibold text-white fs-5">Evan Exanes</span>
+          </div>
+          <p class="small mb-4 text-white opacity-75">Web developer and SEO specialist in Metro Manila. I build business websites that stay fast and get found.</p>
+          <div class="d-flex gap-2">
+            <a href="https://www.linkedin.com/in/evan-prens-exanes-409434378/" class="footer-social-btn" aria-label="LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/evanexanes" class="footer-social-btn" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com/eekswiii" class="footer-social-btn" aria-label="Facebook (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h3>Pages</h3>
+          <ul class="list-unstyled mb-0">
+            <li><a href="01-home.html#work" class="footer-link">Work</a></li>
+            <li><a href="09-about.html" class="footer-link">About</a></li>
+            <li><a href="10-contact.html" class="footer-link">Contact</a></li>
+            <li><a href="assets/Evan_Exanes_CV.pdf" download class="footer-link">Download CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Work</h3>
+          <ul class="list-unstyled mb-0">
+            <li><a href="02-case-study-corporate.html" class="footer-link">Company site in Elementor</a></li>
+            <li><a href="03-case-study-blog.html" class="footer-link">Travel blog</a></li>
+            <li><a href="04-case-study-ecommerce.html" class="footer-link">WooCommerce store</a></li>
+            <li><a href="05-case-study-personal.html" class="footer-link">One-page personal site</a></li>
+            <li><a href="06-case-study-motopulse.html" class="footer-link">MotoPulse (Python)</a></li>
+            <li><a href="07-case-study-nctn.html" class="footer-link">NCTN Bank (Java)</a></li>
+            <li><a href="08-case-study-seo.html" class="footer-link">SEO on this site</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <h3>Contact</h3>
+          <ul class="list-unstyled mb-0">
+            <li>
+              <a href="mailto:exanesevan@gmail.com" class="footer-link">
+                <i class="bi bi-envelope me-2" aria-hidden="true"></i>exanesevan@gmail.com
+              </a>
+            </li>
+            <li class="footer-link">
+              <i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Taguig City, Metro Manila
+            </li>
+            <li class="footer-link">
+              <i class="bi bi-clock me-2" aria-hidden="true"></i>Replies within one working day
+            </li>
+            <li>
+              <a class="footer-link" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-calendar-event me-2" aria-hidden="true"></i>Schedule a call
+              <span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-rule pt-4 d-flex flex-wrap justify-content-between align-items-center gap-2 small opacity-75">
+        <div>&copy; 2026 Evan Prens P. Exanes</div>
+        <div>
+          <button type="button" class="btn btn-link p-0 text-white text-decoration-underline footer-link small" id="cookieSettingsBtn">Cookie settings</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie consent toast dialog -->
+  <div class="toast cookie-toast position-fixed bottom-0 start-0 m-3" id="cookieToast" role="dialog" aria-live="polite" aria-labelledby="cookieToastTitle">
+    <div class="toast-body p-3">
+      <h2 class="h6 mb-2 fw-semibold" id="cookieToastTitle">Cookies and embedded content</h2>
+      <p class="small text-slate mb-3">This site keeps two small notes on your device: your light or dark theme, if you switch it, and this choice. If you allow embeds, the Google Map on Contact and the Cal.com booking pop-up load too, and Google and Cal.com may set their own cookies. If you decline, the map stays off and Schedule a call opens Cal.com in a new tab.</p>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-sm btn-outline-primary" id="cookieAllowBtn">Allow embeds</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" id="cookieDeclineBtn">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

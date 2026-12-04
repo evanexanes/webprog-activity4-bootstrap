@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<!--
+Program name : 10-contact.html
+Description  : Contact page with direct channels, message form, and FAQ accordion.
+Author       : Exanes, Evan Prens
+Date Compiled: 2026-11-11
+
+History
+Date          Description                       Programmer name
+2026-11-11    Initial Implementation            EPPE
+2026-11-11    Consent-gated Google map          EPPE
+-->
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Contact Evan Exanes: send a project message, schedule an introductory call, or reach out directly for web development and SEO.">
+  <title>Contact &mdash; Evan Exanes</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="custom.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable btn btn-outline-primary m-2" href="#main">Skip to main content</a>
+
+  <!-- Floating pill navbar shell -->
+  <header class="site-header sticky-top py-3">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg nav-pill-card" aria-label="Main navigation">
+        <a class="navbar-brand d-flex align-items-center me-auto me-lg-4" href="01-home.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-grad-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#243B61"/><stop offset="1" stop-color="#4A70A9"/></linearGradient><linearGradient id="logo-grad-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FABD4"/><stop offset="1" stop-color="#DCE6F3"/></linearGradient></defs><path d="M13 8 L5 20 L13 32"/><path d="M19 9h14M19 20h10M19 31h14M19 9v22"/></svg>
+          <div class="brand-text ms-2 d-flex flex-column">
+            <span class="brand-name">Evan Exanes</span>
+            <span class="brand-sub">Web developer &middot; SEO</span>
+          </div>
+        </a>
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavCollapse" aria-controls="primaryNavCollapse" aria-expanded="false" aria-label="Toggle navigation" id="navbarTogglerBtn">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="primaryNavCollapse">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="01-home.html#work">Work</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="09-about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="10-contact.html">Contact</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <button id="themeToggle" class="btn btn-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+              <i class="bi bi-moon" aria-hidden="true"></i>
+            </button>
+            <a class="btn btn-primary" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">Schedule a call<span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Bootstrap components used on this page: Navbar, Collapse, Buttons, Cards, Alerts, Accordion, Toast, Forms, Form validation, Tooltips, Ratio, Grid -->
+    <!-- Bootstrap utilities used on this page: align-items-center border-bottom border-top bottom-0 col-12 col-6 col-lg-2 col-lg-3 col-lg-4 col-lg-5 col-lg-7 col-md-6 container d-flex d-lg-none d-none flex-column flex-shrink-0 flex-wrap fs-5 fw-medium fw-semibold g-4 gap-2 gx-lg-5 gy-5 h5 h6 justify-content-between justify-content-center list-unstyled m-2 m-3 mb-0 mb-1 mb-2 mb-3 mb-4 mb-5 mb-lg-0 me-auto mt-3 mt-4 mt-lg-0 mx-auto opacity-75 p-0 p-3 p-sm-4 position-fixed pt-4 py-3 ratio-4x3 row small start-0 sticky-top text-center text-decoration-underline text-white visually-hidden visually-hidden-focusable -->
+
+    <!-- Contact overview and message form section -->
+    <section class="section-y">
+      <div class="container">
+        <p class="eyebrow-clay mb-3">CONTACT</p>
+        <h1 class="mb-3">Every way to reach me, on one page.</h1>
+        <p class="hero-lede mb-5">Email is fastest. If you would rather not open a mail client, the form below goes to the same inbox.</p>
+
+        <div class="row gx-lg-5 gy-5">
+          <!-- Left column: Interactive message form -->
+          <div class="col-lg-7" id="message">
+            <h2 class="mb-4">Send a message</h2>
+
+            <!-- Feedback message for successful form submission -->
+            <div id="formSuccessAlert" class="alert alert-success d-none mb-4" role="alert" tabindex="-1">
+              <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>Thanks &mdash; your message is on its way. I reply within one working day.
+            </div>
+
+            <form id="contactForm" class="needs-validation" novalidate>
+              <div class="mb-4">
+                <label for="fullName" class="form-label fw-semibold">Full name</label>
+                <input type="text" class="form-control" id="fullName" name="name" placeholder="Your name" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+
+              <div class="mb-4">
+                <label for="emailAddress" class="form-label fw-semibold mb-1">Email address</label>
+                <div class="form-text mb-2">So I can reply. Nothing else is sent here.</div>
+                <input type="email" class="form-control" id="emailAddress" name="email" placeholder="you@email.com" required>
+                <div class="invalid-feedback">Please provide a valid email address.</div>
+              </div>
+
+              <div class="mb-4">
+                <label for="topic" class="form-label fw-semibold mb-1">Topic</label>
+                <div class="form-text mb-2">What is this regarding?</div>
+                <input type="text" class="form-control" id="topic" name="topic" placeholder="Write a subject" required>
+                <div class="invalid-feedback">Please enter a topic.</div>
+              </div>
+
+              <div class="mb-4">
+                <label for="messageText" class="form-label fw-semibold mb-1">Message</label>
+                <div class="form-text mb-2">A sentence on what you need is enough to start.</div>
+                <textarea class="form-control" id="messageText" name="message" rows="5" placeholder="Tell me about the site&hellip;" required></textarea>
+                <div class="invalid-feedback">Please write your message.</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Send message</button>
+              <p class="small text-slate mt-4 mb-0">Replies come from the same address listed under Channels. Messages are delivered by Web3Forms straight to my inbox; I do not keep a copy anywhere else.</p>
+            </form>
+          </div>
+
+          <!-- Right column: Direct contact channels and map placeholder -->
+          <div class="col-lg-5">
+            <h2 class="mb-4">Direct</h2>
+
+            <!-- Channel rows with iconography -->
+            <div class="d-flex flex-column mb-4">
+              <div class="d-flex align-items-center py-3 border-top border-bottom">
+                <div class="icon-tile me-3 flex-shrink-0">
+                  <i class="bi bi-envelope" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div class="small text-slate">Email</div>
+                  <div>
+                    <a href="mailto:exanesevan@gmail.com" class="channel-link">exanesevan@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center py-3 border-bottom">
+                <div class="icon-tile me-3 flex-shrink-0">
+                  <i class="bi bi-clock" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div class="small text-slate">Working hours</div>
+                  <div class="fw-medium">Mon&ndash;Fri &middot; PHT (UTC+8)</div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center py-3 border-bottom">
+                <div class="icon-tile me-3 flex-shrink-0">
+                  <i class="bi bi-calendar-event" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div class="small text-slate">Schedule a call</div>
+                  <div>
+                    <a href="#message" class="case-study-link">Pick a 30-min slot &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Follow channels -->
+            <div class="mb-4">
+              <div class="small text-slate mb-2 fw-medium">Follow</div>
+              <div class="d-flex gap-2">
+                <a href="https://www.linkedin.com/in/evan-prens-exanes-409434378/" class="btn btn-theme-toggle" aria-label="LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+                  <i class="bi bi-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="https://github.com/evanexanes" class="btn btn-theme-toggle" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.facebook.com/eekswiii" class="btn btn-theme-toggle" aria-label="Facebook (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+                  <i class="bi bi-facebook" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Privacy-first map: the Google Map loads only after "Allow embeds" in the cookie panel or a click on "Load the map" -->
+            <div class="card map-placeholder-card mb-2" data-map-src="https://maps.google.com/maps?q=Taguig%20City%2C%20Metro%20Manila&amp;z=12&amp;output=embed" data-map-title="Map: Taguig City, Metro Manila">
+              <div class="ratio ratio-4x3">
+                <div class="map-gate d-flex flex-column justify-content-center align-items-center p-3 p-sm-4 text-center">
+                  <h3 class="h5 mb-2">The map is switched off</h3>
+                  <p class="small text-slate mb-3 map-note">Google Maps is not loaded, so Google receives nothing from this visit. Load it for this page, or use Open in Google Maps below.</p>
+                  <button type="button" class="btn btn-outline-primary" data-map-load>Load the map</button>
+                </div>
+              </div>
+            </div>
+            <p class="small text-slate mb-0">Based in Taguig City, Metro Manila &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query=Taguig+City+Metro+Manila" target="_blank" rel="noopener noreferrer" class="text-decoration-underline text-slate">Open in Google Maps</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently asked questions accordion section -->
+    <section class="section-y section-divider">
+      <div class="container">
+        <h2 class="mb-3">Questions that come up first</h2>
+        <p class="text-slate mb-5">The questions people ask before they send the first message. If yours is not here, the form above is the faster route.</p>
+
+        <div class="accordion accordion-flush accordion-faq" id="faqAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">What kind of sites do you build?</button>
+            </h3>
+            <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p class="mb-3">The kinds in the work above: multi-page company sites, editorial sites with a growing archive, small catalogue stores and one-page personal sites. They are different problems — a company site is judged on how quickly a stranger finds the right service page, a blog on whether a long post stays readable on a phone, a store on whether the product page answers the question the buyer actually had.</p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">WordPress or hand-written code — how do you decide?</button>
+            </h3>
+            <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p class="mb-3">By who has to touch the page next. If your team publishes weekly, WordPress and Elementor with named custom fields wins, because filling in a field is a task anyone can learn. If a page has to be exact and will rarely change, hand-written HTML and CSS is smaller, faster and has less to go wrong.</p>
+                <p class="mb-3">It is a decision about the next two years of the site, not about which tool I prefer.</p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">Can my team update the site after you hand it over?</button>
+            </h3>
+            <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p class="mb-3">That is the point of how I build. Anything that repeats runs on a template, anything editable is a named field rather than text buried in a layout, and the handover is written down. A new service page should be filled in, not rebuilt.</p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">Do you work remotely?</button>
+            </h3>
+            <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p class="mb-3">Yes. I am based in Metro Manila and work remotely, including with teams several time zones away. Written updates carry the work — what changed, what is next, what I need from you — so progress does not depend on us being awake at the same time.</p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-5" aria-expanded="false" aria-controls="faq-5">Do you do the SEO too, or only the build?</button>
+            </h3>
+            <div id="faq-5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p class="mb-3">Both, and I would rather not separate them. A site that loads fast and reads clearly has already done most of its own SEO; the rest is technical work that never shows on the page — structured data so a crawler is told what a page is instead of inferring it, slugs audited before a rename breaks every inbound link, and redirects that resolve in one hop rather than a chain.</p>
+                <p class="mb-3">That work now has a second audience. An AI assistant answering a question has to parse your page to quote it, and it quotes what is marked up far more reliably than what is merely laid out. Optimising for that is what <abbr tabindex="0" data-bs-toggle="tooltip" data-bs-title="Answer Engine Optimization">AEO</abbr> and <abbr tabindex="0" data-bs-toggle="tooltip" data-bs-title="Generative Engine Optimization">GEO</abbr> mean. The FAQ you are reading carries its own <code>FAQPage</code> JSON-LD for exactly this reason — view the source of this page and it is there.</p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-6" aria-expanded="false" aria-controls="faq-6">How do rates work?</button>
+            </h3>
+            <div id="faq-6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p class="mb-3">I quote each project after a 30-minute call, because a four-page company site and a thirty-product store are different jobs. There's no public rate card.</p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-7" aria-expanded="false" aria-controls="faq-7">What do you need from me to start?</button>
+            </h3>
+            <div id="faq-7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p class="mb-3">What the site is for, who it is for, and what has to be on it. From that we agree the pages and how they are organised <em>before</em> anything is designed — structure first is the cheapest place to change your mind.</p>
+                <p class="mb-3">A sentence in the form above is enough to begin. I reply within one working day.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- The same questions as structured data, so a search engine or an AI assistant reads them as a FAQ -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What kind of sites do you build?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The kinds in the work above: multi-page company sites, editorial sites with a growing archive, small catalogue stores and one-page personal sites. They are different problems — a company site is judged on how quickly a stranger finds the right service page, a blog on whether a long post stays readable on a phone, a store on whether the product page answers the question the buyer actually had."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WordPress or hand-written code — how do you decide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By who has to touch the page next. If your team publishes weekly, WordPress and Elementor with named custom fields wins, because filling in a field is a task anyone can learn. If a page has to be exact and will rarely change, hand-written HTML and CSS is smaller, faster and has less to go wrong. It is a decision about the next two years of the site, not about which tool I prefer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my team update the site after you hand it over?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is the point of how I build. Anything that repeats runs on a template, anything editable is a named field rather than text buried in a layout, and the handover is written down. A new service page should be filled in, not rebuilt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work remotely?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. I am based in Metro Manila and work remotely, including with teams several time zones away. Written updates carry the work — what changed, what is next, what I need from you — so progress does not depend on us being awake at the same time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you do the SEO too, or only the build?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both, and I would rather not separate them. A site that loads fast and reads clearly has already done most of its own SEO; the rest is technical work that never shows on the page — structured data so a crawler is told what a page is instead of inferring it, slugs audited before a rename breaks every inbound link, and redirects that resolve in one hop rather than a chain. That work now has a second audience. An AI assistant answering a question has to parse your page to quote it, and it quotes what is marked up far more reliably than what is merely laid out. Optimising for that is what AEO and GEO mean. The FAQ you are reading carries its own FAQPage JSON-LD for exactly this reason — view the source of this page and it is there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do rates work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I quote each project after a 30-minute call, because a four-page company site and a thirty-product store are different jobs. There's no public rate card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do you need from me to start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "What the site is for, who it is for, and what has to be on it. From that we agree the pages and how they are organised before anything is designed — structure first is the cheapest place to change your mind. A sentence in the form above is enough to begin. I reply within one working day."
+      }
+    }
+  ]
+}
+    </script>
+  </main>
+
+  <!-- Global site footer shell -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center mb-3">
+            <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M13 8 L5 20 L13 32"/><path d="M19 9h14M19 20h10M19 31h14M19 9v22"/></svg>
+            <span class="ms-2 fw-semibold text-white fs-5">Evan Exanes</span>
+          </div>
+          <p class="small mb-4 text-white opacity-75">Web developer and SEO specialist in Metro Manila. I build business websites that stay fast and get found.</p>
+          <div class="d-flex gap-2">
+            <a href="https://www.linkedin.com/in/evan-prens-exanes-409434378/" class="footer-social-btn" aria-label="LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/evanexanes" class="footer-social-btn" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com/eekswiii" class="footer-social-btn" aria-label="Facebook (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h3>Pages</h3>
+          <ul class="list-unstyled mb-0">
+            <li><a href="01-home.html#work" class="footer-link">Work</a></li>
+            <li><a href="09-about.html" class="footer-link">About</a></li>
+            <li><a href="10-contact.html" class="footer-link">Contact</a></li>
+            <li><a href="assets/Evan_Exanes_CV.pdf" download class="footer-link">Download CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Work</h3>
+          <ul class="list-unstyled mb-0">
+            <li><a href="02-case-study-corporate.html" class="footer-link">Company site in Elementor</a></li>
+            <li><a href="03-case-study-blog.html" class="footer-link">Travel blog</a></li>
+            <li><a href="04-case-study-ecommerce.html" class="footer-link">WooCommerce store</a></li>
+            <li><a href="05-case-study-personal.html" class="footer-link">One-page personal site</a></li>
+            <li><a href="06-case-study-motopulse.html" class="footer-link">MotoPulse (Python)</a></li>
+            <li><a href="07-case-study-nctn.html" class="footer-link">NCTN Bank (Java)</a></li>
+            <li><a href="08-case-study-seo.html" class="footer-link">SEO on this site</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <h3>Contact</h3>
+          <ul class="list-unstyled mb-0">
+            <li>
+              <a href="mailto:exanesevan@gmail.com" class="footer-link">
+                <i class="bi bi-envelope me-2" aria-hidden="true"></i>exanesevan@gmail.com
+              </a>
+            </li>
+            <li class="footer-link">
+              <i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Taguig City, Metro Manila
+            </li>
+            <li class="footer-link">
+              <i class="bi bi-clock me-2" aria-hidden="true"></i>Replies within one working day
+            </li>
+            <li>
+              <a class="footer-link" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-calendar-event me-2" aria-hidden="true"></i>Schedule a call
+              <span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-rule pt-4 d-flex flex-wrap justify-content-between align-items-center gap-2 small opacity-75">
+        <div>&copy; 2026 Evan Prens P. Exanes</div>
+        <div>
+          <button type="button" class="btn btn-link p-0 text-white text-decoration-underline footer-link small" id="cookieSettingsBtn">Cookie settings</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie consent toast dialog -->
+  <div class="toast cookie-toast position-fixed bottom-0 start-0 m-3" id="cookieToast" role="dialog" aria-live="polite" aria-labelledby="cookieToastTitle">
+    <div class="toast-body p-3">
+      <h2 class="h6 mb-2 fw-semibold" id="cookieToastTitle">Cookies and embedded content</h2>
+      <p class="small text-slate mb-3">This site keeps two small notes on your device: your light or dark theme, if you switch it, and this choice. If you allow embeds, the Google Map on Contact and the Cal.com booking pop-up load too, and Google and Cal.com may set their own cookies. If you decline, the map stays off and Schedule a call opens Cal.com in a new tab.</p>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-sm btn-outline-primary" id="cookieAllowBtn">Allow embeds</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" id="cookieDeclineBtn">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
