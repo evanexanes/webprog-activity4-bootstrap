@@ -8,6 +8,7 @@ Date Compiled: 2026-11-11
 History
 Date          Description                       Programmer name
 2026-11-11    Initial Implementation            EPPE
+2026-12-07    USERDES parity & live Pages       EPPE
 -->
 <html lang="en" data-bs-theme="light">
 <head>
@@ -15,7 +16,7 @@ Date          Description                       Programmer name
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Case study of a June 2025 single-page personal website built in Elementor with custom skill progress bars and a Hire Me modal popup.">
-  <title>Personal Website — Evan Exanes</title>
+  <title>Personal Website | Evan Exanes</title>
   <script>
     (function () {
       try {
@@ -26,6 +27,7 @@ Date          Description                       Programmer name
       } catch (e) {}
     })();
   </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
   <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
   <link rel="stylesheet" href="custom.css">
@@ -33,37 +35,46 @@ Date          Description                       Programmer name
 <body>
   <a class="visually-hidden-focusable btn btn-outline-primary m-2" href="#main">Skip to main content</a>
 
-  <!-- Floating pill navbar shell -->
+  <!-- Floating pill navbar shell with responsive Offcanvas drawer -->
   <header class="site-header sticky-top py-3">
     <div class="container">
       <nav class="navbar navbar-expand-lg nav-pill-card" aria-label="Main navigation">
-        <a class="navbar-brand d-flex align-items-center me-auto me-lg-4" href="01-home.html">
+        <a class="navbar-brand d-flex align-items-center me-auto me-lg-4" href="index.html">
           <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-grad-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#243B61"/><stop offset="1" stop-color="#4A70A9"/></linearGradient><linearGradient id="logo-grad-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FABD4"/><stop offset="1" stop-color="#DCE6F3"/></linearGradient></defs><path d="M13 8 L5 20 L13 32"/><path d="M19 9h14M19 20h10M19 31h14M19 9v22"/></svg>
           <div class="brand-text ms-2 d-flex flex-column">
             <span class="brand-name">Evan Exanes</span>
             <span class="brand-sub">Web developer &middot; SEO</span>
           </div>
         </a>
-        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavCollapse" aria-controls="primaryNavCollapse" aria-expanded="false" aria-label="Toggle navigation" id="navbarTogglerBtn">
-          <i class="bi bi-list" aria-hidden="true"></i>
-        </button>
-        <div class="collapse navbar-collapse" id="primaryNavCollapse">
-          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="01-home.html#work">Work</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="09-about.html">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="10-contact.html">Contact</a>
-            </li>
-          </ul>
-          <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
-            <button id="themeToggle" class="btn btn-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-              <i class="bi bi-moon" aria-hidden="true"></i>
-            </button>
-            <a class="btn btn-primary" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">Schedule a call<span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+        <div class="d-flex align-items-center gap-2 order-lg-last">
+          <button id="themeToggle" class="btn btn-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <i class="bi bi-moon" aria-hidden="true"></i>
+          </button>
+          <a class="btn btn-primary d-none d-lg-inline-flex" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">Schedule a call<span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+          <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#primaryNavOffcanvas" aria-controls="primaryNavOffcanvas" aria-label="Open navigation menu" id="navbarTogglerBtn">
+            <i class="bi bi-list" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="primaryNavOffcanvas" aria-labelledby="primaryNavOffcanvasLabel">
+          <div class="offcanvas-header d-lg-none">
+            <span class="offcanvas-title fw-semibold" id="primaryNavOffcanvasLabel">Menu</span>
+            <button type="button" class="btn-close offcanvas-close-btn" data-bs-dismiss="offcanvas" data-bs-target="#primaryNavOffcanvas" aria-label="Close navigation menu"></button>
+          </div>
+          <div class="offcanvas-body align-items-lg-center">
+            <ul class="navbar-nav mx-lg-auto mb-3 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="true" href="index.html#work">Work</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="09-about.html">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="10-contact.html">Contact</a>
+              </li>
+            </ul>
+            <div class="d-grid d-lg-none mt-3">
+              <a class="btn btn-primary" href="https://cal.com/evan-exanes/30min" target="_blank" rel="noopener noreferrer">Schedule a call<span class="visually-hidden"> (opens a booking calendar in a pop-up or a new tab)</span></a>
+            </div>
           </div>
         </div>
       </nav>
@@ -71,8 +82,8 @@ Date          Description                       Programmer name
   </header>
 
   <main id="main">
-    <!-- Bootstrap components used on this page: Navbar, Collapse, Buttons, Cards, Breadcrumb, Alerts, Toast, Grid -->
-    <!-- Bootstrap utilities used on this page: align-items-center bottom-0 col-12 col-6 col-lg-2 col-lg-3 col-lg-4 col-lg-7 col-md-6 container d-flex d-lg-none flex-column flex-grow-1 flex-md-row flex-wrap fs-5 fw-semibold g-3 g-4 g-lg-0 gap-2 gap-3 h5 h6 justify-content-between justify-content-center list-unstyled m-2 m-3 mb-0 mb-1 mb-2 mb-3 mb-4 mb-5 mb-lg-0 me-auto mt-2 mt-3 mt-5 mt-lg-0 mx-auto my-3 my-md-0 opacity-75 p-0 p-2 p-3 p-md-3 p-md-4 position-fixed pt-4 px-md-3 py-3 row small start-0 sticky-top text-center text-decoration-underline text-white visually-hidden visually-hidden-focusable w-100 -->
+    <!-- Bootstrap components used on this page: Navbar, Offcanvas, Buttons, Cards, Breadcrumb, Alerts, Toast, Grid -->
+    <!-- Bootstrap utilities used on this page: align-items-center align-items-lg-center bottom-0 col-12 col-6 col-lg-2 col-lg-3 col-lg-4 col-lg-7 col-md-6 container d-flex d-grid d-lg-inline-flex d-lg-none d-none d-sm-flex flex-column flex-grow-1 flex-md-row flex-wrap fs-5 fw-semibold g-3 g-4 g-lg-0 gap-2 gap-3 h5 h6 justify-content-between justify-content-center list-unstyled m-2 m-3 mb-0 mb-1 mb-2 mb-3 mb-4 mb-5 mb-lg-0 me-2 me-auto me-lg-4 ms-2 mt-2 mt-3 mt-5 mx-lg-auto my-3 my-md-0 opacity-75 order-lg-last p-0 p-2 p-3 p-md-3 p-md-4 position-fixed pt-4 px-md-3 py-3 row small start-0 sticky-top text-center text-decoration-underline text-denim text-slate text-white visually-hidden visually-hidden-focusable w-100 -->
 
     <!-- Case study header section -->
     <section class="section-y">
@@ -80,8 +91,8 @@ Date          Description                       Programmer name
         <!-- Breadcrumb navigation -->
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb mb-4">
-            <li class="breadcrumb-item"><a href="01-home.html">Home</a></li>
-            <li class="breadcrumb-item"><a href="01-home.html#work">Work</a></li>
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="index.html#work">Work</a></li>
             <li class="breadcrumb-item active" aria-current="page">Case study: Personal website</li>
           </ol>
         </nav>
@@ -89,7 +100,7 @@ Date          Description                       Programmer name
         <h1 class="case-title mb-4">A one-page personal site with a Hire Me popup</h1>
         <p class="hero-lede mb-4">An earlier personal site from June 2025: one scrolling page that introduces me, rates six skills, lists three services and ends with a Hire Me form that opens in a popup. Built in Elementor on the OceanWP theme.</p>
 
-        <div class="d-flex flex-wrap gap-3 mb-4">
+        <div class="d-grid d-sm-flex flex-wrap gap-3 mb-4">
           <a class="btn btn-primary" aria-label="View live site" href="https://evanexanes.github.io/personal-website/" target="_blank" rel="noopener noreferrer">
             View live site<i class="bi bi-box-arrow-up-right ms-2" aria-hidden="true"></i>
           <span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -100,7 +111,7 @@ Date          Description                       Programmer name
 
         <div class="alert alert-secondary alert-note mb-4" role="note">
           <i class="bi bi-info-circle text-denim fs-5" aria-hidden="true"></i>
-          <div><strong>Self-initiated practice project &mdash; my own earlier site.</strong> Kept as I built it in June 2025. The footer's sample text is the theme's, not mine.</div>
+          <div><strong>Self-initiated practice project: my own earlier site.</strong> Kept as I built it in June 2025. The footer's sample text is the theme's, not mine.</div>
         </div>
 
         <!-- Facts strip card -->
@@ -190,7 +201,7 @@ Date          Description                       Programmer name
         <!-- Navigation buttons pair -->
         <div class="section-divider mt-5 mb-4"></div>
         <div class="d-flex justify-content-between align-items-center mb-5">
-          <a href="01-home.html#work" class="btn btn-outline-primary">
+          <a href="index.html#work" class="btn btn-outline-primary">
             &larr; All work
           </a>
           <a href="06-case-study-motopulse.html" class="btn btn-outline-primary">
@@ -247,7 +258,7 @@ Date          Description                       Programmer name
         <div class="col-6 col-lg-2">
           <h3>Pages</h3>
           <ul class="list-unstyled mb-0">
-            <li><a href="01-home.html#work" class="footer-link">Work</a></li>
+            <li><a href="index.html#work" class="footer-link">Work</a></li>
             <li><a href="09-about.html" class="footer-link">About</a></li>
             <li><a href="10-contact.html" class="footer-link">Contact</a></li>
             <li><a href="assets/Evan_Exanes_CV.pdf" download class="footer-link">Download CV (PDF)</a></li>

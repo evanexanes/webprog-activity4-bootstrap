@@ -10,13 +10,14 @@ Date          Description                       Programmer name
 2026-11-11    Carousel count and tooltips       EPPE
 2026-11-11    Consent-gated Google map          EPPE
 2026-11-11    Header scroll state               EPPE
+2026-12-07    Offcanvas mobile drawer           EPPE
 */
 
 // Initialize interactive behaviors once DOM is fully parsed
 document.addEventListener('DOMContentLoaded', function () {
   initThemeToggle();
   initCookieToast();
-  initNavbarCollapse();
+  initNavbarOffcanvas();
   initCertificateCollapse();
   initFormValidation();
   initTestimonials();
@@ -104,22 +105,32 @@ function initCookieToast() {
   });
 }
 
-// Swap navbar toggler icon between hamburger and close state
-function initNavbarCollapse() {
-  const navCollapse = document.getElementById('primaryNavCollapse');
+// Sync navbar toggler icon with Offcanvas drawer and close drawer on in-page links
+function initNavbarOffcanvas() {
+  const navOffcanvas = document.getElementById('primaryNavOffcanvas');
   const togglerBtn = document.getElementById('navbarTogglerBtn');
-  if (!navCollapse || !togglerBtn) return;
+  if (!navOffcanvas || !togglerBtn) return;
 
   const icon = togglerBtn.querySelector('i');
-  if (!icon) return;
 
-  navCollapse.addEventListener('show.bs.collapse', function () {
-    icon.className = 'bi bi-x-lg';
+  navOffcanvas.addEventListener('show.bs.offcanvas', function () {
+    if (icon) icon.className = 'bi bi-x-lg';
+    togglerBtn.setAttribute('aria-expanded', 'true');
   });
 
-  navCollapse.addEventListener('hide.bs.collapse', function () {
-    icon.className = 'bi bi-list';
+  navOffcanvas.addEventListener('hide.bs.offcanvas', function () {
+    if (icon) icon.className = 'bi bi-list';
+    togglerBtn.setAttribute('aria-expanded', 'false');
   });
+
+  if (typeof bootstrap !== 'undefined') {
+    navOffcanvas.querySelectorAll('a.nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        const instance = bootstrap.Offcanvas.getInstance(navOffcanvas);
+        if (instance) instance.hide();
+      });
+    });
+  }
 }
 
 // Manage certificate list collapse button text and icon state

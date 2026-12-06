@@ -11,6 +11,7 @@ Date          Description                       Programmer name
 2026-11-11    About and contact styles          EPPE
 2026-11-11    Match the live portfolio          EPPE
 2026-11-11    Header turns blue on scroll       EPPE
+2026-12-07    USERDES parity & Offcanvas        EPPE
 */
 
 /* Vendored font declarations */
@@ -35,6 +36,7 @@ Date          Description                       Programmer name
   --card: #F7F5F0;
   --rule: #D8D3C5;
   --border-ui: #827D70;
+  --black: #000000;
   --ink: #13161C;
   --slate: #4A5260;
   --denim-brand: #4A70A9;
@@ -54,7 +56,7 @@ Date          Description                       Programmer name
   --bs-border-radius: 12px;
   --bs-card-bg: var(--card);
   --bs-card-border-color: var(--rule);
-  --bs-card-border-radius: 12px;
+  --bs-card-border-radius: 16px;
 }
 
 /* Dark theme design tokens */
@@ -63,6 +65,7 @@ Date          Description                       Programmer name
   --card: #1B2029;
   --rule: #2B3140;
   --border-ui: #3E4656;
+  --black: #FFFFFF;
   --ink: #E8E5DC;
   --slate: #A9AFBB;
   --denim-brand: #4A70A9;
@@ -80,9 +83,14 @@ Date          Description                       Programmer name
   --bs-card-border-color: var(--rule);
 }
 
+/* Match USERDES 1200px container max width on large desktops */
+@media (min-width: 1200px) {
+  .container { max-width: 1200px; }
+}
+
 /* Base typography and layout */
 body { font-family: var(--bs-body-font-family); color: var(--ink); background-color: var(--canvas); line-height: 1.65; overflow-x: hidden; }
-h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; color: var(--ink); font-weight: 600; letter-spacing: -0.02em; }
+h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; color: var(--black); font-weight: 600; letter-spacing: -0.02em; }
 h1 { font-size: clamp(2.25rem, 4vw, 3.2rem); line-height: 1.1; }
 h2 { font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.2; }
 h3 { font-size: 1.35rem; }
@@ -95,13 +103,13 @@ h3 { font-size: 1.35rem; }
 /* Focus states and form controls */
 :focus-visible { outline: 3px solid var(--denim-brand); outline-offset: 2px; }
 .btn:focus, .form-control:focus, .form-select:focus, .navbar-toggler:focus { box-shadow: none; }
-.form-control, .form-select { border: 1px solid var(--border-ui); border-radius: 8px; background-color: var(--card); color: var(--ink); min-height: 44px; padding: 0.6rem 0.85rem; }
+.form-control, .form-select { border: 1px solid var(--border-ui); border-radius: 12px; background-color: var(--card); color: var(--ink); min-height: 44px; padding: 0.6rem 0.85rem; }
 .form-control:focus, .form-select:focus { border-color: var(--denim-brand); background-color: var(--card); color: var(--ink); }
 .invalid-feedback { color: var(--clay); font-size: 13px; font-weight: 500; }
 .form-text { color: var(--slate); font-size: 13px; }
 
 /* Buttons: Bootstrap's own button classes, re-pointed at the brand through their variables */
-.btn { --bs-btn-border-radius: 8px; --bs-btn-font-weight: 500; --bs-btn-padding-x: 1.35rem; --bs-btn-padding-y: 0.55rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.btn { --bs-btn-border-radius: 12px; --bs-btn-font-weight: 500; --bs-btn-padding-x: 1.35rem; --bs-btn-padding-y: 0.55rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .btn-primary { --bs-btn-color: #fff; --bs-btn-hover-color: #fff; --bs-btn-active-color: #fff; --bs-btn-bg: transparent; --bs-btn-hover-bg: transparent; --bs-btn-active-bg: transparent; --bs-btn-border-color: transparent; --bs-btn-hover-border-color: transparent; --bs-btn-active-border-color: transparent; background-image: linear-gradient(120deg, #243B61 0%, #3B5F99 55%, #4A70A9 100%); box-shadow: 0 2px 6px rgba(43, 70, 114, .35); }
 .btn-primary:hover, .btn-primary:focus-visible, .btn-primary:active { background-image: linear-gradient(120deg, #1B2D4B 0%, #2F4C7C 55%, #3B5F99 100%); }
 .btn-outline-primary { --bs-btn-border-width: 1.5px; --bs-btn-color: var(--denim); --bs-btn-border-color: var(--denim-brand); --bs-btn-hover-color: var(--denim); --bs-btn-hover-bg: rgba(74, 112, 169, .08); --bs-btn-hover-border-color: var(--denim); --bs-btn-active-color: var(--denim); --bs-btn-active-bg: rgba(74, 112, 169, .14); --bs-btn-active-border-color: var(--denim); }
@@ -111,10 +119,10 @@ h3 { font-size: 1.35rem; }
 /* Reading width for ledes and project descriptions */
 .project-row p, .section-lede { max-width: 42rem; }
 
-/* Navigation pill card */
-.nav-pill-card { border-radius: 14px; border: 1px solid var(--rule); background-color: rgba(247, 245, 240, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 16px rgba(0,0,0,.04); padding: 0.55rem 1.25rem; }
-[data-bs-theme="dark"] .nav-pill-card { background-color: rgba(27, 32, 41, 0.94); }
-.brand-name { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--ink); line-height: 1.15; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* Navigation pill card (keep backdrop-filter off parent so fixed mobile Offcanvas uses full viewport height) */
+.nav-pill-card { border-radius: 16px; border: 1px solid var(--rule); background-color: rgba(247, 245, 240, 0.96); box-shadow: 0 6px 18px rgba(19, 22, 28, 0.06); padding: 0.55rem 1.25rem; }
+[data-bs-theme="dark"] .nav-pill-card { background-color: rgba(27, 32, 41, 0.96); }
+.brand-name { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--black); line-height: 1.15; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .brand-sub { font-size: 12px; color: var(--slate); line-height: 1.15; }
 /* Bootstrap zeroes the link padding from md up; restore a 44px-wide target through its variable */
 .navbar { --bs-navbar-nav-link-padding-x: 0.9rem; }
@@ -122,15 +130,27 @@ h3 { font-size: 1.35rem; }
 .navbar .nav-link { color: var(--ink); font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; padding: 0.5rem 0.9rem; border-bottom: 2px solid transparent; }
 .navbar .nav-link:hover, .navbar .nav-link:focus { color: var(--denim); }
 .navbar .nav-link.active { color: var(--ink); border-bottom: 2px solid var(--denim); }
-.btn-theme-toggle { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--rule); color: var(--ink); background: transparent; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.btn-theme-toggle { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--rule); color: var(--ink); background: transparent; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .btn-theme-toggle:hover, .btn-theme-toggle:focus { background-color: rgba(74, 112, 169, 0.08); color: var(--denim); }
-.navbar-toggler { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--rule); color: var(--ink); padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.navbar-toggler { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--rule); color: var(--ink); padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Responsive Offcanvas drawer matching USERDES mobile menu */
+#primaryNavOffcanvas { --bs-offcanvas-bg: var(--card); --bs-offcanvas-color: var(--ink); --bs-offcanvas-border-color: var(--rule); }
+#primaryNavOffcanvas .offcanvas-header { border-bottom: 1px solid var(--rule); padding: 1rem 1.25rem; }
+#primaryNavOffcanvas .offcanvas-title { font-family: 'Outfit', sans-serif; color: var(--black); }
+.offcanvas-close-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin: 0; }
+@media (max-width: 991.98px) {
+  #primaryNavOffcanvas .offcanvas-body { padding: 1.25rem; }
+  #primaryNavOffcanvas .navbar-nav { gap: 0.25rem; }
+  #primaryNavOffcanvas .nav-link { width: 100%; border-bottom: none; border-left: 2px solid transparent; padding: 0.65rem 0.75rem; }
+  #primaryNavOffcanvas .nav-link.active { border-left-color: var(--denim); color: var(--denim); }
+}
 
 /* Badges and tags */
-.tech-tag { font-family: var(--bs-font-monospace); font-size: 12px; background-color: var(--tag-bg); border: 1px solid var(--tag-border); color: var(--tag-text); border-radius: 6px; padding: 0.25rem 0.55rem; font-weight: 500; display: inline-block; white-space: nowrap; }
+.tech-tag { font-family: var(--bs-font-monospace); font-size: 12px; background-color: var(--tag-bg); border: 1px solid var(--tag-border); color: var(--tag-text); border-radius: 8px; padding: 0.25rem 0.55rem; font-weight: 500; display: inline-block; white-space: nowrap; }
 
 /* Code window component */
-.code-window { background-color: #13161C; border: 1px solid #4A70A9; border-radius: 8px; padding: 1.25rem; font-family: var(--bs-font-monospace); font-size: 13px; line-height: 1.6; color: #E8E5DC; overflow-x: auto; }
+.code-window { background-color: #13161C; border: 1px solid #4A70A9; border-radius: 12px; padding: 1.25rem; font-family: var(--bs-font-monospace); font-size: 13px; line-height: 1.6; color: #E8E5DC; overflow-x: auto; }
 .code-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 .code-dot-red { background-color: #FF5F56; }
 .code-dot-yellow { background-color: #FFBD2E; }
@@ -140,14 +160,14 @@ h3 { font-size: 1.35rem; }
 .code-string { color: #E8E5DC; }
 
 /* Stat strip and icon tiles */
-.stat-strip { background-color: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
+.stat-strip { background-color: var(--card); border: 1px solid var(--rule); border-radius: 16px; }
 .icon-tile { width: 40px; height: 40px; min-width: 40px; border-radius: 8px; background-color: var(--tag-bg); color: var(--denim-brand); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
 .stat-cell-divider { border-right: 1px solid var(--rule); }
 @media (max-width: 991.98px) { .stat-cell-divider { border-right: none; border-bottom: 1px solid var(--rule); } }
 
 /* Project listing rows */
 .project-row { border-top: 1px solid var(--rule); padding: 1.75rem 0; }
-.project-title { font-size: 1.45rem; color: var(--ink); font-weight: 600; }
+.project-title { font-size: 1.45rem; color: var(--black); font-weight: 600; }
 .case-study-link { font-weight: 500; color: var(--denim); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .case-study-link:hover, .case-study-link:focus { text-decoration: underline; color: var(--denim-brand); }
 
@@ -167,20 +187,22 @@ h3 { font-size: 1.35rem; }
 .cookie-toast { max-width: 340px; width: calc(100vw - 2rem); max-height: 60vh; overflow-y: auto; border-radius: 12px; background-color: var(--card); border: 1px solid var(--rule); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); z-index: 1090; }
 
 /* Breadcrumb, alert, facts strip, and diagram */
-.breadcrumb { font-family: var(--bs-font-monospace); font-size: 12px; --bs-breadcrumb-divider: '›'; }
-.breadcrumb a { color: var(--denim); text-decoration: none; }
-.facts-strip { background-color: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
-.diagram-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 2rem; }
-.diagram-box { background-color: var(--card); border: 1px solid var(--border-ui); border-radius: 8px; padding: 0.65rem 1.15rem; font-size: 14px; font-weight: 500; }
+.breadcrumb { font-family: var(--bs-font-monospace); font-size: 12px; --bs-breadcrumb-divider: '›'; align-items: center; }
+.breadcrumb-item { display: inline-flex; align-items: center; min-height: 44px; }
+.breadcrumb a { color: var(--denim); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding-inline: 0.25rem; }
+.breadcrumb a:hover, .breadcrumb a:focus-visible { text-decoration: underline; }
+.facts-strip { background-color: var(--card); border: 1px solid var(--rule); border-radius: 16px; }
+.diagram-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 2rem; }
+.diagram-box { background-color: var(--card); border: 1px solid var(--border-ui); border-radius: 12px; padding: 0.65rem 1.15rem; font-size: 14px; font-weight: 500; }
 .diagram-arrow-line { border-top: 2px dashed var(--denim-brand); width: 60px; height: 0; }
-.diagram-highlight { border: 2px solid var(--denim-brand); border-radius: 12px; background-color: var(--card); padding: 1.5rem; }
+.diagram-highlight { border: 2px solid var(--denim-brand); border-radius: 16px; background-color: var(--card); padding: 1.5rem; }
 @media (max-width: 767.98px) { .diagram-arrow-line { border-top: none; border-left: 2px dashed var(--denim-brand); width: 0; height: 40px; } }
 
 /* Accordion, stat tiles, and portrait */
-.stat-tile { background-color: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 1.5rem; }
-.stat-number { font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 600; color: var(--ink); line-height: 1.1; }
-.portrait-wrapper { position: relative; border-radius: 12px; }
-.portrait-img { width: 100%; height: auto; border-radius: 12px; object-fit: cover; aspect-ratio: 4 / 5; }
+.stat-tile { background-color: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 1.5rem; }
+.stat-number { font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 600; color: var(--black); line-height: 1.1; }
+.portrait-wrapper { position: relative; border-radius: 16px; }
+.portrait-img { width: 100%; height: auto; border-radius: 16px; object-fit: cover; aspect-ratio: 4 / 5; }
 .portrait-overlay-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 1.25rem; }
 @media (max-width: 767.98px) { .portrait-img { aspect-ratio: 4 / 3; object-position: 50% 20%; } }
 
@@ -205,7 +227,7 @@ h3 { font-size: 1.35rem; }
 }
 
 /* About and contact styles */
-.about-stats-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
+.about-stats-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 16px; }
 @media (min-width: 768px) {
   .about-stat-cell:not(:last-child) { border-right: 1px solid var(--rule); }
   .portrait-wrapper { margin-bottom: 2.5rem; }
@@ -217,9 +239,11 @@ h3 { font-size: 1.35rem; }
 }
 .skill-headline { font-family: 'Outfit', sans-serif; font-size: clamp(1.35rem, 2.5vw, 1.85rem); font-weight: 600; line-height: 1.35; color: var(--ink); }
 .skill-separator { color: var(--denim-brand); font-weight: 400; padding: 0 0.25rem; }
-.cert-legend-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 1.25rem; }
-.cert-group-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
-.map-placeholder-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
+.cert-legend-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 1.25rem; }
+.cert-group-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 16px; }
+.map-placeholder-card { background-color: var(--card); border: 1px solid var(--rule); border-radius: 16px; }
+.map-open-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--denim); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.map-open-link:hover, .map-open-link:focus-visible { color: var(--denim-brand); }
 
 /* Diagram arrow: the head is a Bootstrap Icon; on phones the connector runs downward, so the head turns with it */
 .diagram-arrow-head { margin-left: -4px; color: var(--denim-brand); }
@@ -298,7 +322,7 @@ abbr[data-bs-toggle="tooltip"] { cursor: help; }
 .edu-logo { width: 72px; height: 72px; display: grid; place-items: center; overflow: hidden; background: #fff; border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 4px 14px rgba(0, 0, 0, .06); }
 .edu-logo img { width: 56px; height: 56px; object-fit: contain; }
 .edu-school { font-family: 'Outfit', sans-serif; font-weight: 600; line-height: 1.15; font-size: clamp(1.35rem, 1rem + 1.4vw, 2rem); }
-.edu-school a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.edu-school a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .edu-school a:hover { text-decoration-color: currentColor; }
 @media (max-width: 767.98px) { .edu-row { grid-template-columns: 72px minmax(0, 1fr); gap: 8px 20px; } .edu-when { grid-column: 1 / -1; } }
 
@@ -320,23 +344,39 @@ abbr[data-bs-toggle="tooltip"] { cursor: help; }
 
 /* ---- Header scroll state, as on the live site: light bar at the top, brand gradient with white text once the page has scrolled ---- */
 .site-header { pointer-events: none; }                 /* the transparent strip and its sides never swallow clicks */
-.site-header .nav-pill-card { pointer-events: auto; position: relative; isolation: isolate; transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
-.site-header .nav-pill-card::before { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background-color: #4A70A9; background-image: linear-gradient(120deg, #243B61 0%, #3B5F99 55%, #4A70A9 100%); opacity: 0; transition: opacity 0.25s ease; }
+.site-header .nav-pill-card { pointer-events: auto; position: relative; transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.site-header .nav-pill-card::before { content: ''; position: absolute; inset: -1px; z-index: 0; border-radius: inherit; background-color: #4A70A9; background-image: linear-gradient(120deg, #243B61 0%, #3B5F99 55%, #4A70A9 100%); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+.site-header .navbar-brand,
+.site-header .nav-pill-card > .order-lg-last { position: relative; z-index: 1; }
+@media (min-width: 992px) {
+  .site-header #primaryNavOffcanvas { position: relative; z-index: 1; }
+}
+@media (max-width: 991.98px) {
+  /* Lift sticky header stacking context above Bootstrap's 1040 offcanvas-backdrop while the mobile drawer is open */
+  .site-header:has(.offcanvas.show, .offcanvas.showing, .offcanvas.hiding) { z-index: 1046; }
+}
 .site-header.is-scrolled .nav-pill-card { border-color: transparent; box-shadow: 0 12px 28px rgba(19, 22, 28, 0.25); }
 .site-header.is-scrolled .nav-pill-card::before { opacity: 1; }
 .site-header.is-scrolled .brand-name,
 .site-header.is-scrolled .brand-sub,
-.site-header.is-scrolled .navbar .nav-link,
-.site-header.is-scrolled .navbar .nav-link:hover,
-.site-header.is-scrolled .navbar .nav-link.active,
 .site-header.is-scrolled .btn-theme-toggle,
 .site-header.is-scrolled .navbar-toggler { color: #fff; }
 .site-header.is-scrolled .logo-mark { stroke: #fff; }
-.site-header.is-scrolled .navbar .nav-link:hover { border-bottom-color: rgba(255, 255, 255, 0.6); }
-.site-header.is-scrolled .navbar .nav-link.active { border-bottom-color: #fff; }
 .site-header.is-scrolled .btn-theme-toggle,
 .site-header.is-scrolled .navbar-toggler { border-color: rgba(255, 255, 255, 0.7); }
 .site-header.is-scrolled .btn-theme-toggle:hover,
-.site-header.is-scrolled .btn-theme-toggle:focus-visible { background-color: rgba(255, 255, 255, 0.14); border-color: #fff; color: #fff; }
-.site-header.is-scrolled .btn-primary { --bs-btn-color: #243B61; --bs-btn-hover-color: #243B61; --bs-btn-active-color: #243B61; background-image: none; background-color: #fff; box-shadow: none; }
+.site-header.is-scrolled .btn-theme-toggle:focus-visible,
+.site-header.is-scrolled .navbar-toggler:hover,
+.site-header.is-scrolled .navbar-toggler:focus-visible { background-color: rgba(255, 255, 255, 0.14); border-color: #fff; color: #fff; }
+@media (min-width: 992px) {
+  .site-header.is-scrolled .navbar .nav-link,
+  .site-header.is-scrolled .navbar .nav-link:hover,
+  .site-header.is-scrolled .navbar .nav-link.active { color: #fff; }
+  .site-header.is-scrolled .navbar .nav-link:hover { border-bottom-color: rgba(255, 255, 255, 0.6); }
+  .site-header.is-scrolled .navbar .nav-link.active { border-bottom-color: #fff; }
+  .site-header.is-scrolled .btn-primary { --bs-btn-color: #243B61; --bs-btn-hover-color: #243B61; --bs-btn-active-color: #243B61; background-image: none; background-color: #fff; box-shadow: none; }
+}
 .site-header.is-scrolled :focus-visible { outline-color: #fff; }
+@media (max-width: 991.98px) {
+  .site-header.is-scrolled #primaryNavOffcanvas :focus-visible { outline-color: var(--denim-brand); }
+}
